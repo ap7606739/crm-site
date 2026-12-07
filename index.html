@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>מאזן משפחתי</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">דילוג לתוכן</a>
+
+<!-- מסך פתיחה -->
+<section id="welcome" class="welcome" aria-labelledby="w-title">
+  <div class="w-copy">
+    <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V11M10 18V6M16 18v-4M21 18H3"/></svg></span>מאזן משפחתי</div>
+    <h1 id="w-title">כל הכסף של המשפחה, <span>במקום אחד ובשקט.</span></h1>
+    <p class="lead">מעלים את דפי העובר ושב ואת פירוט כרטיסי האשראי, והמערכת מסווגת כל הוצאה, מחשבת את המאזן ומראה בדיוק איפה עומדים.</p>
+    <div class="entries">
+      <button class="entry main" id="enter-client" type="button">
+        <span class="ei" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg></span>
+        <strong>כניסת לקוח</strong>
+        <span>ההכנסות, ההוצאות וההלוואות של המשפחה</span>
+      </button>
+      <button class="entry" id="enter-admin" type="button">
+        <span class="ei" aria-hidden="true"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg></span>
+        <strong>כניסת מנהל</strong>
+        <span>לוח בקרה של כל הלקוחות</span>
+      </button>
+    </div>
+    <p class="who" id="who" aria-live="polite">מזהה את החשבון שלך…</p>
+  </div>
+  <div class="w-pic" aria-hidden="true">
+    <svg viewBox="0 0 520 440" class="ledger" direction="rtl" style="direction:rtl">
+      <defs>
+        <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b5bdb"/><stop offset=".55" stop-color="#4263eb"/><stop offset="1" stop-color="#15aabf"/></linearGradient>
+        <linearGradient id="gi" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#12b886"/><stop offset="1" stop-color="#63e6be"/></linearGradient>
+        <linearGradient id="ge" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#5c7cfa"/><stop offset="1" stop-color="#91a7ff"/></linearGradient>
+      </defs>
+      <rect x="40" y="40" width="440" height="360" rx="26" fill="#fff"/>
+      <rect x="40" y="40" width="440" height="110" rx="26" fill="url(#g2)"/>
+      <rect x="40" y="120" width="440" height="30" fill="url(#g2)"/>
+      <circle cx="90" cy="60" r="70" fill="#fff" opacity=".08"/>
+      <text x="452" y="82" fill="#dbe4ff" font-size="15" text-anchor="start" font-family="Heebo">מאזן חודש נובמבר</text>
+      <text x="452" y="122" fill="#fff" font-size="34" font-weight="800" text-anchor="start" font-family="Heebo">+ 2,340 ₪</text>
+      <g font-family="Heebo" font-size="14" text-anchor="start" fill="#1e2433">
+        <text x="452" y="194">הכנסות</text><rect class="gb" x="120" y="181" width="250" height="16" rx="8" fill="url(#gi)"/>
+        <text x="452" y="234">מזון</text><rect class="gb" x="230" y="221" width="140" height="16" rx="8" fill="url(#ge)"/>
+        <text x="452" y="274">דיור</text><rect class="gb" x="200" y="261" width="170" height="16" rx="8" fill="url(#ge)"/>
+        <text x="452" y="314">חינוך</text><rect class="gb" x="290" y="301" width="80" height="16" rx="8" fill="url(#ge)"/>
+        <text x="452" y="354">תקשורת</text><rect class="gb" x="320" y="341" width="50" height="16" rx="8" fill="url(#ge)"/>
+      </g>
+      <text x="70" y="380" text-anchor="end" font-family="Heebo" font-size="12" fill="#6b7385">נתוני דוגמה</text>
+    </svg>
+  </div>
+</section>
+
+<!-- המערכת -->
+<div id="app" class="app" hidden>
+  <aside class="side" id="side" aria-label="תפריט ראשי">
+    <div class="side-top">
+      <div class="brand"><span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 18V11M10 18V6M16 18v-4M21 18H3"/></svg></span>מאזן משפחתי</div>
+      <button class="icon-btn only-mobile" id="close-side" type="button" aria-label="סגירת התפריט">✕</button>
+    </div>
+    <div class="ctx" id="ctx"></div>
+    <nav id="nav"></nav>
+    <div class="side-foot">
+      <button type="button" class="ghost" id="font-up" aria-label="הגדלת טקסט">א+</button>
+      <button type="button" class="ghost" id="font-down" aria-label="הקטנת טקסט">א−</button>
+      <button type="button" class="ghost" id="go-home">מסך הפתיחה</button>
+    </div>
+  </aside>
+  <div class="main-wrap">
+    <header class="topbar">
+      <button class="icon-btn only-mobile" id="open-side" type="button" aria-label="פתיחת התפריט">☰</button>
+      <div class="crumbs" id="crumbs"></div>
+      <div class="me" id="me"></div>
+    </header>
+    <div class="tabs" id="tabs" role="navigation" aria-label="תת-עמודים"></div>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="modal" id="modal" hidden><div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title"><h2 id="modal-title"></h2><div id="modal-body"></div><div class="modal-actions" id="modal-actions"></div></div></div>
+
+<script src="cats.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
